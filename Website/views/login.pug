@@ -1,0 +1,30 @@
+doctype html
+html
+  head
+    title Login
+    link(rel="stylesheet", href="/style/style.css")
+
+  body
+    include partials/header.pug
+
+    .login-card
+      h2 Login
+
+      if error
+        p.error #{error}
+
+      form(method="POST", action="/login")
+        .form-group
+          label Username:
+          input(type="text", name="username", required)
+
+        .form-group
+          label Password:
+          input(type="password", name="password", required)
+
+        button.login-btn(type="submit") Sign In
+
+      .register-link
+        p
+          | Don't have an account? 
+          a(href="/register") Register here

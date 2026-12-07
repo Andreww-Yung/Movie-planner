@@ -1,0 +1,59 @@
+doctype html
+html
+  head
+    title User Profile
+    link(rel="stylesheet", href="/style/style.css")
+
+  body
+    include partials/header.pug
+
+    .profile-card
+      h2 User Profile
+
+      form(id="profileForm")
+        .form-group
+          label Username:
+          input(type="text", id="username", value=user.username, required)
+
+        .form-group
+          label Password:
+          input(type="password", id="password", value=user.password, required)
+
+        .form-group
+          label Confirm Password:
+          input(type="password", id="confirmPassword", value=user.password, required)
+
+        .checkbox-group
+          label
+            input(type="checkbox", id="privacy", checked=user.privacy)
+            |  Private Account
+
+        button.save-btn(type="button", onclick="saveChanges()") Save Changes
+
+    h3(style="text-align:center") Order History
+
+    if orders.length === 0
+      p(style="text-align:center") No past orders
+    else
+      each order in orders
+        .orderBox
+          p
+            strong Order ID:
+            |  #{order._id}
+
+          p Subtotal: $#{(order.subtotal || 0).toFixed(2)}
+          p Tax: $#{(order.tax || 0).toFixed(2)}
+          p Total: $#{(order.total || 0).toFixed(2)}
+
+          h4 Movies:
+
+          each serviceName in Object.keys(order.movies)
+            if order.movies[serviceName].length > 0
+              .service-block
+                strong #{serviceName}
+
+                ul.movie-list
+                  each m in order.movies[serviceName]
+                    li #{m.title} (#{m.year})
+
+    script(src="/js/userProfile.js")

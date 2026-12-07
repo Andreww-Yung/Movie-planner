@@ -1,0 +1,27 @@
+doctype html
+html
+  head
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Streaming Movie Rentals
+    link(rel="stylesheet", href="/style/style.css")
+
+  body
+    include partials/header.pug
+
+    h1 Admin – Streaming Services
+
+    section#service-list
+      ul
+        each service in services
+          li
+            a(href=`/services/${service.id}`) #{service.name}
+            img(src="/images/remove.svg" width="20" style="cursor:pointer;" onclick=`deleteService(${service.id})`)
+
+    hr
+
+    h2 Add New Service
+
+    input#newServiceName(type="text" placeholder="Enter service name")
+    button(onclick="addService()") Add Service
+
+    script(src="/js/services.js")

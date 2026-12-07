@@ -1,0 +1,31 @@
+doctype html 
+html
+    link(rel="stylesheet", href="/style/style.css")
+    head
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Streaming Movie Rentals
+    body
+        include partials/header.pug
+
+        h1
+            label(for="serviceSelect") Choose a Service:
+            select#serviceSelect
+                option(value="" disabled selected) -- Select Service --
+
+        main#main-content.hidden
+            section#service-info
+            
+            nav#genre-nav        
+            div.content-container
+                section#movie-column
+                    h2#movie-heading
+                    ul#movie-list
+
+                section.order-column
+                    h2 Current Order
+                    div#order-summary
+                    div#order-totals
+                    div#minimum-messages
+                    div#submit-container
+
+script(src="/js/interact.js")

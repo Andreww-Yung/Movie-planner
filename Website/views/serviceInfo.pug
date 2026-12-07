@@ -1,0 +1,76 @@
+doctype html
+html
+  head
+    title Service Info
+    link(rel="stylesheet", href="/style/style.css")
+
+  body
+    include partials/header.pug
+
+    h1 Service Information
+
+    section
+      h2 Edit Service
+
+      label Name:
+      input#serviceName(type="text" value=service.name)
+
+      label Service Fee:
+      input#serviceFee(type="number" value=service.serviceFee)
+
+      label Minimum Order:
+      input#minOrder(type="number" value=service.minOrder)
+
+      button(onclick=`saveService(${service.id})`) Save Changes
+
+    hr
+
+    section
+      h2 Add Genre
+
+      input#genreName(type="text" placeholder="New genre name")
+      button(onclick=`addGenre(${service.id})`) Add Genre
+
+    hr
+
+    section
+      h2 Add Movie
+
+      select#genreSelect
+        each val, key in service.genres
+          option(value=key) #{key}
+
+      input#movieTitle(type="text" placeholder="Title")
+      input#movieDesc(type="text" placeholder="Description")
+      input#movieYear(type="number" placeholder="Year")
+      input#moviePrice(type="number" placeholder="Price")
+
+      button(onclick=`addMovie(${service.id})`) Add Movie
+
+    hr
+
+    h2 Movies
+
+    each movies, genre in service.genres
+      h3 #{genre}
+
+      table
+        tr
+          th ID
+          th Title
+          th Description
+          th Year
+          th Price
+          th Remove
+
+        each movie in movies
+          tr
+            td #{movie.id}
+            td #{movie.title}
+            td #{movie.description}
+            td #{movie.year}
+            td $#{movie.price}
+            td
+              img(src="/images/remove.svg" width="20" style="cursor:pointer;" onclick=`deleteMovie(${service.id},${movie.id})`)
+
+    script(src="/js/serviceinfo.js")

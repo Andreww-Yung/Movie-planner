@@ -1,0 +1,34 @@
+doctype html
+html
+  head
+    link(rel="stylesheet", href="/style/style.css")
+
+  body
+    include partials/header.pug
+
+    main.stats-container
+      h2 Service Statistics
+
+      #stats-content
+        if !stats || stats.length === 0
+          p No statistics available yet.
+        else
+          each service in stats
+            .stats-card
+              h3= service.name
+
+              .stats-row
+                span Total Movies Ordered:
+                strong= service.totalMovies
+
+              .stats-row
+                span Total Sales Revenue:
+                strong $#{service.totalRevenue.toFixed(2)}
+
+              .stats-row
+                span Average Order Cost (No Tax):
+                strong $#{service.averageOrder.toFixed(2)}
+
+              .stats-row
+                span Most Frequently Ordered Movie:
+                strong= service.mostPopular || "None"

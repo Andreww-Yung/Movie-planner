@@ -1,0 +1,37 @@
+doctype html
+html
+  head
+    title Register
+    link(rel="stylesheet", href="/style/style.css")
+  body
+    include partials/header.pug
+
+    .centered
+      h2 Register
+
+      if error
+        p(style="color:red") #{error}
+
+      form(method="POST", action="/register")
+        div
+          label Username:
+          input(type="text", name="username", required)
+
+        div
+          label Password:
+          input(type="password", name="password", required)
+
+        div
+          label Confirm Password:
+          input(type="password", name="confirmPassword", required)
+
+        div
+          label
+            input(type="checkbox", name="privacy")
+            | Private Account
+
+        button(type="submit") Register
+
+      p
+        | Already have an account?
+        a(href="/login") Login here

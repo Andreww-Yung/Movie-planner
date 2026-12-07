@@ -1,0 +1,21 @@
+doctype html 
+html
+    head
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Streaming Movie Rentals
+        link(rel="stylesheet", href="/style/style.css")
+
+    body
+        include partials/header.pug 
+
+        div.centered
+            img(src="/images/background.jpg" alt="background")
+
+            if user
+                h1 Welcome #{user.username}
+            else
+                h1 Welcome to the Movie Weekend Planner
+
+            p This website allows you to choose from 3 different streaming services with many different genres, which you can sort them by.
+            | There is also a statistics page where you can see the number of movies ordered from each service along with the average cost,
+            | the total revenue, and the most ordered movie.

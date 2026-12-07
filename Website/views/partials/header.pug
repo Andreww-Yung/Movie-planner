@@ -1,0 +1,21 @@
+header.mainHeader
+    .logoContainer
+        img(src="/images/logo.svg" width="100" height="100" alt="logo")
+        link(rel="stylesheet", href="/style/style.css")
+
+    nav
+        a(class=H_status href="/") Home
+
+        if !user
+            a(class=L_status href="/login") Login
+
+        else
+            a(class=O_status href="/orderForm") Order Form
+            a(class=S_status href="/stats") Statistics
+
+            if user.admin
+                a(class=V_status href="/services") Services
+                a(class=U_status href="/users") Users
+
+            a(class=P_status href=`/users/${user._id}`) Profile
+            a(href="/logout") Logout
